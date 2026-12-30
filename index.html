@@ -67,7 +67,36 @@ header{display:flex;align-items:flex-start;justify-content:space-between;gap:16p
   -webkit-mask-image:radial-gradient(ellipse 74% 64% at 50% 50%,#000 70%,transparent 97%);
   mask-image:radial-gradient(ellipse 74% 64% at 50% 50%,#000 70%,transparent 97%);
   transition:filter .7s ease,transform .9s cubic-bezier(.25,1,.35,1)}
-.niche .cap{width:100%;height:54px;padding-top:12px;opacity:0;transform:translateY(6px);transition:.45s ease}
+/* small paper label adhered to the front glass — sized to each bottle,
+   shaded at the edges so it follows the glass instead of floating over it */
+.sticker{--sticker-transform:translate(-50%,-50%) perspective(320px) rotateX(1.4deg) rotate(var(--label-tilt,0deg));
+  position:absolute;z-index:2;left:var(--label-x,50%);top:var(--label-y,54%);width:var(--label-w,21%);max-width:50px;
+  container-type:inline-size;overflow:hidden;transform:var(--sticker-transform);
+  padding:clamp(4px,1vw,6px) clamp(2px,.5vw,4px) clamp(4px,.9vw,5px);
+  color:#2a1d0e;text-align:center;line-height:1.18;pointer-events:none;
+  border:1px solid rgba(255,248,232,.14);border-radius:var(--label-radius,1px);
+  background:
+    linear-gradient(102deg,rgba(63,39,18,.30) 0%,rgba(63,39,18,.05) 18%,rgba(255,255,255,.24) 47%,rgba(255,255,255,.02) 68%,rgba(63,39,18,.32) 100%),
+    linear-gradient(180deg,rgba(246,238,220,.96),rgba(224,209,179,.94));
+  box-shadow:inset 7px 0 10px rgba(74,48,20,.18),inset -7px 0 10px rgba(74,48,20,.20),
+    inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(74,48,20,.22),0 1px 2px rgba(0,0,0,.28);
+  opacity:.97;filter:saturate(.9) contrast(.97) brightness(.96);
+  transition:transform .9s cubic-bezier(.25,1,.35,1),filter .7s ease}
+.sticker::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.18) 42%,transparent 58%),
+    linear-gradient(180deg,rgba(255,255,255,.14),transparent 42%,rgba(62,39,17,.13))}
+.sticker b,.sticker i,.sticker u{position:relative;z-index:1;display:block}
+.sticker b{font-family:var(--serif);font-weight:600;font-size:7px;font-size:16.5cqw;letter-spacing:.15em;margin-right:-.15em}
+.sticker i{font-style:normal;font-size:3.5px;font-size:7.8cqw;letter-spacing:.07em;text-transform:uppercase;color:rgba(72,53,29,.9);margin-top:2px}
+.sticker u{text-decoration:none;font-size:3.5px;font-size:7.4cqw;letter-spacing:.12em;text-transform:uppercase;color:rgba(116,86,42,.92);margin-top:2px}
+.niche.lit .sticker{transform:var(--sticker-transform) scale(1.03);filter:saturate(.95) contrast(.98) brightness(1.04)}
+.pniche .sticker{max-width:104px;padding:clamp(7px,2vw,11px) clamp(4px,1vw,7px) clamp(6px,1.8vw,10px);
+  box-shadow:inset 13px 0 18px rgba(74,48,20,.18),inset -13px 0 18px rgba(74,48,20,.20),
+    inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(74,48,20,.22),0 1px 3px rgba(0,0,0,.3);
+  animation:stickerRise 1.1s cubic-bezier(.25,1,.35,1) both}
+@keyframes stickerRise{from{opacity:0;transform:var(--sticker-transform) scale(1.08)}to{opacity:.97;transform:var(--sticker-transform) scale(1)}}
+.niche .cap{width:100%;min-height:78px;padding-top:12px;opacity:0;transform:translateY(6px);transition:.45s ease}
+.niche .cap .flavor{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.08em;color:var(--gold);text-transform:none;line-height:1.5}
 .niche .cap b{white-space:nowrap}
 /* ONE lit, the rest go black */
 .niches.has-lit .niche:not(.lit){filter:brightness(.05) saturate(.15);opacity:.6;transform:scale(.96)}
@@ -263,34 +292,48 @@ footer{padding:34px clamp(16px,4vw,54px) calc(34px + max(env(safe-area-inset-bot
 
 <script>
 var PERFUMES = [
-  {name:"Ambre", em:"Fumé", no:"01", price:210, img:"__IMG0__", glow:"rgba(255,176,66,.55)", accent:"#e8a94e",
+  {name:"Ambre", em:"Fumé", no:"01", price:210, flavor:"Saffron · Honeyed Tobacco · Amber Oud", img:"__IMG0__", glow:"rgba(255,176,66,.55)", accent:"#e8a94e",
    desc:"Smoked amber and labdanum resin, warmed by a thread of oud. Heavy, slow, golden.",
    top:"Saffron, bergamot", heart:"Labdanum, honeyed tobacco", base:"Amber, oud, benzoin"},
-  {name:"Rose", em:"Poudrée", no:"02", price:185, img:"__IMG1__", glow:"rgba(255,150,170,.5)", accent:"#eda4b4",
+  {name:"Rose", em:"Poudrée", no:"02", price:185, flavor:"Pink Pepper · Damask Rose · White Musk", img:"__IMG1__", glow:"rgba(255,150,170,.5)", accent:"#eda4b4",
    desc:"A powder-soft rose pressed into skin-warm musk, like the last light on a marble stair.",
    top:"Pink pepper, lychee", heart:"Damask rose, peony", base:"White musk, cedar"},
-  {name:"Pierre", em:"Verte", no:"03", price:175, img:"__IMG2__", glow:"rgba(190,235,170,.5)", accent:"#b9d99a",
+  {name:"Pierre", em:"Verte", no:"03", price:175, flavor:"Green Fig · White Tea · Vetiver", img:"__IMG2__", glow:"rgba(190,235,170,.5)", accent:"#b9d99a",
    desc:"A cool green stone after rain — fig leaf, vetiver and a breath of white tea.",
    top:"Bergamot, green fig", heart:"Fig leaf, white tea", base:"Vetiver, pale woods"},
-  {name:"Bleu", em:"Profond", no:"04", price:195, img:"__IMG3__", glow:"rgba(80,130,255,.55)", accent:"#7ea2f2",
+  {name:"Bleu", em:"Profond", no:"04", price:195, flavor:"Sea Salt · Iris · Ambergris", img:"__IMG3__", glow:"rgba(80,130,255,.55)", accent:"#7ea2f2",
    desc:"Deep blue hour over cold water. Mineral salt, iris and dark ambergris.",
    top:"Sea salt, grapefruit", heart:"Iris, violet leaf", base:"Ambergris, driftwood"},
-  {name:"Rouge", em:"Grenat", no:"05", price:220, img:"__IMG4__", glow:"rgba(255,70,80,.5)", accent:"#e56a72",
+  {name:"Rouge", em:"Grenat", no:"05", price:220, flavor:"Black Cherry · Saffron Leather · Vanilla", img:"__IMG4__", glow:"rgba(255,70,80,.5)", accent:"#e56a72",
    desc:"Garnet-dark cherry and saffron leather. The most dangerous bottle in the collection.",
    top:"Black cherry, saffron", heart:"Rose, suede leather", base:"Patchouli, dark vanilla"},
-  {name:"Violette", em:"Royale", no:"06", price:205, img:"__IMG5__", glow:"rgba(150,90,255,.55)", accent:"#b18cff",
+  {name:"Violette", em:"Royale", no:"06", price:205, flavor:"Plum · Violet Iris · Suede", img:"__IMG5__", glow:"rgba(150,90,255,.55)", accent:"#b18cff",
    desc:"Midnight violet over wet stone — iris, plum skin and a cold silver edge.",
    top:"Plum, bergamot", heart:"Violet, iris", base:"Suede, white woods"},
-  {name:"Lagune", em:"Turquoise", no:"07", price:190, img:"__IMG6__", glow:"rgba(60,220,205,.5)", accent:"#5fd8cc",
+  {name:"Lagune", em:"Turquoise", no:"07", price:190, flavor:"Sea Mist · Neroli · Mineral Amber", img:"__IMG6__", glow:"rgba(60,220,205,.5)", accent:"#5fd8cc",
    desc:"A turquoise lagoon at night. Sea mist, neroli and warm mineral amber.",
    top:"Sea mist, lime", heart:"Neroli, jasmine", base:"Mineral amber, musk"},
-  {name:"Oud", em:"Impérial", no:"08", price:240, img:"__IMG7__", glow:"rgba(255,150,60,.55)", accent:"#e8a35c",
+  {name:"Oud", em:"Impérial", no:"08", price:240, flavor:"Cardamom · Incense · Imperial Oud", img:"__IMG7__", glow:"rgba(255,150,60,.55)", accent:"#e8a35c",
    desc:"Black marble, incense smoke and the deepest oud in the collection. Pure ceremony.",
    top:"Cardamom, saffron", heart:"Incense, rose", base:"Oud, leather, amber"},
-  {name:"Ivoire", em:"Doré", no:"09", price:215, img:"__IMG8__", glow:"rgba(255,205,120,.34)", accent:"#ecd29a",
+  {name:"Ivoire", em:"Doré", no:"09", price:215, flavor:"Mandarin · Orange Blossom · Vanilla Cream", img:"__IMG8__", glow:"rgba(255,205,120,.34)", accent:"#ecd29a",
    desc:"Ivory silk and gold light — orange blossom folded into warm vanilla cream.",
    top:"Mandarin, aldehydes", heart:"Orange blossom, tuberose", base:"Vanilla, sandalwood"}
 ];
+
+/* label fit per bottle: width, vertical centre, slight hand-applied tilt, edge curve */
+var LABEL_FITS = [
+  ["20%","53%","-.3deg"], ["19%","57%",".25deg","38% 38% 34% 34% / 6% 6% 8% 8%"],
+  ["20%","51%",".2deg"], ["24%","53%","-.2deg"], ["26%","51%",".15deg"],
+  ["20%","54%","-.25deg"], ["19%","54%",".2deg"], ["19%","54%","-.2deg"], ["20%","61%",".2deg",null,"44.5%"]
+];
+function stickerHTML(p, i){
+  var f = LABEL_FITS[i];
+  return '<span class="sticker" style="--label-w:' + f[0] + ';--label-y:' + f[1] +
+    ';--label-tilt:' + f[2] + (f[3] ? ';--label-radius:' + f[3] : '') +
+    (f[4] ? ';--label-x:' + f[4] : '') +
+    '"><b>TASEER</b><i>Collection by Asif Alee</i><u>' + p.name + ' ' + p.em + '</u></span>';
+}
 
 var nichesEl = document.getElementById('niches');
 PERFUMES.forEach(function(p, i){
@@ -298,8 +341,10 @@ PERFUMES.forEach(function(p, i){
   b.className = 'niche';
   b.style.setProperty('--glow', p.glow);
   b.setAttribute('aria-label', p.name + ' ' + p.em + ', €' + p.price);
-  b.innerHTML = '<span class="cavity"><img class="bottle" src="' + p.img + '" alt="' + p.name + ' ' + p.em + ' perfume bottle"></span>' +
-    '<span class="cap"><b>' + p.name + ' ' + p.em + '</b><span>N°' + p.no + ' · €' + p.price + '</span></span>';
+  b.innerHTML = '<span class="cavity"><img class="bottle" src="' + p.img + '" alt="' + p.name + ' ' + p.em + ' perfume bottle">' +
+    stickerHTML(p, i) + '</span>' +
+    '<span class="cap"><b>' + p.name + ' ' + p.em + '</b><span>N°' + p.no + ' · €' + p.price + '</span>' +
+    '<span class="flavor">' + p.flavor + '</span></span>';
   b.addEventListener('click', function(){ openProduct(i, b); });
   b.addEventListener('mouseenter', function(){ lightOnly(b); });
   b.addEventListener('mouseleave', lightsOut);
@@ -353,7 +398,8 @@ function renderProduct(i){
     '<div class="price"><b>€' + p.price + '</b><span>Extrait · 100 ml</span></div>' +
     '<button class="addbtn" id="addBtn">Add to Bag <span>→</span></button>';
   pniche.style.setProperty('--glow', p.glow);
-  pniche.innerHTML = '<span class="pool"></span><img src="' + p.img + '" alt="' + p.name + ' ' + p.em + ' perfume bottle, large">';
+  pniche.innerHTML = '<span class="pool"></span><img src="' + p.img + '" alt="' + p.name + ' ' + p.em + ' perfume bottle, large">' +
+    stickerHTML(p, i);
   pagerTxt.textContent = p.no + ' / 0' + PERFUMES.length;
   document.getElementById('addBtn').addEventListener('click', function(){ addToBag(i); });
 }
